@@ -4,30 +4,32 @@ Acesta este frontend-ul aplicatiei Akadion, o platforma academica construita in 
 
 ## Tehnologii Principale
 
-* **Framework:** React 18
+* **Framework:** React 19
 * **Build Tool:** Vite
-* **Routing:** React Router v6 (`react-router-dom`)
+* **Routing:** React Router (`react-router-dom`)
 * **Styling:** Tailwind CSS (alaturi de componente UI bazate pe arhitectura shadcn/ui)
-* **API Client:** Axios
+* **Server State:** TanStack Query
+* **Formulare & Validare:** TanStack Form + Zod
+* **HTTP Client:** wrapper intern peste `fetch`
 * **Pictograme:** Lucide React
 
 ## Structura Proiectului
 
 Directorul `/src` este organizat astfel:
 
-* `/api` - Configurarile instantei de Axios pentru comunicarea cu backend-ul, inclusiv gestiunea CSRF.
+* `/api` - Clientul HTTP intern, Query Client-ul si infrastructura pentru comunicarea cu backend-ul, inclusiv gestiunea CSRF.
 * `/auth` - Providerul de context pentru starea globala de autentificare si utilitarele de delogare.
 * `/components` - Componente React reutilizabile:
   * `/chat` - Widget-ul plutitor pentru asistentul AI Aky.
   * `/ui` - Componente generice (ex: Butoane, Card-uri, Input-uri).
   * `AppShell.jsx` - Structura principala (layout) a paginilor, meniul de navigare si tab-urile cursurilor.
 * `/lib` - Servicii, functii utilitare si call-uri de retea:
-  * `aky.js` - Integrarea RAG (AI Chat).
-  * `courseThemes.js` - Gestionarea cromaticii per curs.
-  * `professorCourses.js` - Toate apelurile HTTP legate de managementul cursurilor si saptamanilor.
-  * `user.js` - Metode de gestiune profil si mapari de roluri.
+  * `courseThemes.ts` - Gestionarea cromaticii per curs.
+  * `conversatii.ts` - Integrarea RAG (AI Chat), quiz si flashcards.
+  * `professorCourses.ts` - Toate apelurile HTTP legate de managementul cursurilor si saptamanilor.
+  * `user.ts` - Metode de gestiune profil si mapari de roluri.
 * `/pages` - Paginile majore ale aplicatiei, rutate independent:
-  * `DashboardPage.jsx`, `CoursesPage.jsx`, `CourseDetailPage.jsx`, `NewCoursePage.jsx`, `ProfilePage.jsx`.
+  * `DashboardPage.tsx`, `CoursesPage.tsx`, `CourseDetailPage.tsx`, `NewCoursePage.tsx`, `ProfilePage.tsx`.
 
 ## Rulare Locala
 
